@@ -1,8 +1,8 @@
 # TempGuru Event Staffing Tools
 
-[TempGuru](https://tempguru.co) is a W-2 compliant event staffing vendor for trade shows, conferences, festivals, concerts, sporting and stadium events, corporate events, and brand activations — single events or multi-city programs — across 345+ US and Canadian cities.
+[TempGuru](https://tempguru.co) coordinates event staffing through partner agencies for trade shows, conferences, festivals, concerts, sporting and stadium events, corporate events, and brand activations — single events or multi-city programs — across 300+ U.S. and Canadian markets. Assigned partner agencies employ and pay workers: W-2 employees for U.S. orders, with applicable Canadian employment rules for Canadian orders.
 
-This package gives LlamaIndex agents live access to TempGuru's public event staffing API: city coverage, staffing roles, all-inclusive W-2 hourly rate ranges, booking lead-time guidance, and state-by-state labor compliance summaries, plus one opt-in tool that submits a confirmed staffing plan for a human-reviewed quote.
+This package gives LlamaIndex agents live access to TempGuru's public event staffing API: city coverage, staffing roles, hourly planning rate ranges, booking lead-time guidance, and state-by-state labor compliance summaries, plus one opt-in tool that submits a confirmed staffing plan for a human-reviewed quote.
 
 **No API key required.** The five data tools are read-only and unauthenticated; no credentials or user data are requested or stored. The quote-submission tool is the only write and is opt-in (disable it with one flag for a strictly read-only tool set).
 
@@ -47,9 +47,9 @@ tool_spec = TempGuruToolSpec(include_quote_submission=False)
 | `event_staffing_cities` | List the 345+ US/CA cities TempGuru covers, filterable by state/province and market tier. |
 | `event_staffing_roles` | The 10-role catalog (brand ambassadors, registration, ushers, hospitality, gate staff, booth monitors, crowd control, guest services, setup/breakdown, team leads) with skill tiers. |
 | `event_staffing_availability` | Booking lead-time guidance (`yes` / `tight` / `rush` / `very-rush`) for a city and ISO date. Planning guidance, not a reservation. |
-| `event_staffing_pricing` | All-inclusive W-2 hourly rate range for a role in a city (wages, payroll taxes, workers' comp, liability included). Estimates, not binding quotes. |
+| `event_staffing_pricing` | Hourly planning range for a role in a city. Country-specific employment rules and the accepted quote govern; travel/parking may be additional. Estimates, not binding quotes. |
 | `event_staffing_state_compliance` | US-state employment compliance summary: minimum wage, overtime thresholds, state quirks. Operational guidance, not legal advice. |
-| `submit_event_staffing_quote_request` | **Opt-in write.** Submits a confirmed staffing plan to TempGuru for a human-reviewed quote (response within one business day). No reservation, no payment. Agents should confirm the full plan with the user first and call it at most once. |
+| `submit_event_staffing_quote_request` | **Opt-in write.** Submits a confirmed staffing plan to TempGuru for a human-reviewed quote. No reservation, no payment. Agents should confirm the full plan with the user first and call it at most once. |
 
 ## Data and Endpoints
 
@@ -61,6 +61,8 @@ tool_spec = TempGuruToolSpec(include_quote_submission=False)
 ## Notes for Agent Builders
 
 - Rate ranges are planning estimates, never binding quotes.
+- Current company policy: nonurgent availability answers within 24 elapsed hours after scope and rates are approved; urgent answers ASAP. This is not a completed-roster or quote-turnaround guarantee.
+- This documentation correction does not release a new MCP/API version; verify the deployed contract separately.
 - Availability responses are lead-time guidance, never reservations — don't promise availability.
 - Compliance summaries are operational guidance, not legal advice.
 
